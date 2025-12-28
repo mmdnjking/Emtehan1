@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles/app.css">
+    <title>سیستم ثبت فاکتور</title>
+</head>
+<body>
+    <header class="header">
+        <h1 class="header-logo">📊 فاکتور من</h1>
+        <input type="text" class="header-search" placeholder="جستجوی فاکتور...">
+        <p class="header-counter">تعداد فاکتورها: <span id="totalInvoices">0</span></p>
+        <div class="header-favourites">
+            <span class="header-favourites_icon">💰</span>
+            <span class="header-favoriets_icon-counter" id="selectedCount">0</span>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="characters-list">
+            <div id="invoicesContainer"></div>
+            <!-- دکمه ذخیره لیست -->
+            <button class="save-list-btn" id="saveListBtn">💾 ذخیره لیست فاکتور</button>
+        </section>
+
+        <section class="character-detail">
+            <div class="invoice-table-container" id="invoiceDetail"></div>
+        </section>
+    </main>
+
+    <button class="fab" id="addInvoiceBtn">+</button>
+
+    <div class="modal" id="invoiceModal">
+        <div class="modal-content">
+            <h2 class="modal-title">➕ افزودن فاکتور جدید</h2>
+            <form id="invoiceForm">
+                <div class="form-group">
+                    <label for="customerName">نام مشتری</label>
+                    <input type="text" id="customerName" name="customerName" placeholder="مثلا: شرکت نوآوران" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="invoiceNumber">شماره فاکتور</label>
+                    <input type="number" id="invoiceNumber" name="invoiceNumber" placeholder="260001" required>
+                </div>
+                
+                <div className="form-group">
+                    <label for="amount">مبلغ کل (ریال)</label>
+                    <input type="number" id="amount" name="amount" placeholder="25000000" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">توضیحات فاکتور</label>
+                    <textarea id="description" name="description" placeholder="توضیحات مربوط به فاکتور را وارد کنید..."></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">✅ ثبت فاکتور</button>
+                    <button type="button" id="cancelBtn" class="btn-cancel">❌ انصراف</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./js/app.js"></script>
+</body>
+</html>
